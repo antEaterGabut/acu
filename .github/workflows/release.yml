@@ -5,9 +5,13 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -16,9 +20,6 @@ jobs:
           - os: windows-latest
             bin_name: acu-windows-x86_64.exe
             sep: ";"
-          - os: macos-latest
-            bin_name: acu-macos-arm64
-            sep: ":"
 
     runs-on: ${{ matrix.os }}
     steps:
@@ -29,7 +30,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install PyInstaller
-        run: pip install pyinstaller
+        run: pip install --upgrade pip pyinstaller
 
       - name: Build SQLite Database
         run: python src/database.py
