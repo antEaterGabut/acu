@@ -36,11 +36,8 @@ jobs:
       - name: Install PyInstaller
         run: pip install --upgrade pip pyinstaller
 
-      - name: Build SQLite Database
-        run: python src/database.py
-
       - name: Compile Standalone Binary
-        run: pyinstaller --onefile --name "${{ matrix.bin_name }}" --add-data "src/assets/sism.db${{ matrix.sep }}." --add-data "src/assets/data${{ matrix.sep }}data" src/main.py
+        run: pyinstaller --onefile --name "${{ matrix.bin_name }}" --add-data "src/assets/data${{ matrix.sep }}data" src/main.py
 
       - name: Upload Binaries to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -56,9 +53,6 @@ jobs:
 
       - name: Install RPM Build Tools & Python
         run: dnf install -y python3 rpm-build tar gzip
-
-      - name: Build SQLite Database
-        run: python3 src/database.py
 
       - name: Package RPM for Fedora
         run: |
