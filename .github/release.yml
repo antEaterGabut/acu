@@ -1,0 +1,47 @@
+name: Multi-OS Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            bin_name: acu-linux-x86_64
+            sep: ":"
+          - os: windows-latest
+            bin_name: acu-windows-x86_64.exe
+            sep: ";"
+          - os: macos-latest
+            bin_name: acu-macos-arm64
+            sep: ":"
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build SQLite Database
+        run: python src/database.py
+
+      - name: Compile Standalone Binary
+        run: |
+          pyinstaller --onefile --name ${{ matrix.bin_name }} \
+            --add-data "sism.db${{ matrix.sep }}." \
+            --add-data "data${{ matrix.sep }}data" \
+            src/main.py
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.bin_name }}*
