@@ -1,0 +1,65 @@
+{
+  "categories": [
+    {
+      "category_name": "Pernapasan",
+      "general_question": "Seberapa sering Anda mengalami gangguan napas, batuk, atau tenggorokan?"
+    },
+    {
+      "category_name": "Pencernaan",
+      "general_question": "Seberapa sering Anda merasakan nyeri ulu hati, mual, atau gangguan perut?"
+    }
+  ],
+  "diseases": [
+    {
+      "disease_id": "D001",
+      "symptoms": [
+        {
+          "code": "SYM_FEVER",
+          "question": "Apakah Anda mengalami demam mendadak disertai menggigil?",
+          "weight": 0.5,
+          "scores": { "1": 0.0, "2": 0.3, "3": 0.7, "4": 1.0 }
+        },
+        {
+          "code": "SYM_SNEEZE",
+          "question": "Seberapa parah hidung tersumbat atau bersin-bersin yang Anda alami?",
+          "weight": 0.5,
+          "scores": { "1": 0.0, "2": 0.4, "3": 0.8, "4": 1.0 }
+        }
+      ]
+    },
+    {
+      "disease_id": "D002",
+      "symptoms": [
+        {
+          "code": "SYM_COUGH_PHLEGM",
+          "question": "Seberapa parah batuk berdahak yang Anda rasakan?",
+          "weight": 0.6,
+          "scores": { "1": 0.0, "2": 0.3, "3": 0.7, "4": 1.0 }
+        },
+        {
+          "code": "SYM_CHEST_TIGHT",
+          "question": "Apakah dada terasa sesak atau berat saat menarik napas dalam?",
+          "weight": 0.4,
+          "scores": { "1": 0.0, "2": 0.4, "3": 0.8, "4": 1.0 }
+        }
+      ]
+    },
+    {
+      "disease_id": "D003",
+      "symptoms": [
+        {
+          "code": "SYM_HEARTBURN",
+          "question": "Seberapa perih rasa terbakar di area ulu hati Anda?",
+          "weight": 0.6,
+          "scores": { "1": 0.0, "2": 0.3, "3": 0.7, "4": 1.0 }
+        },
+        {
+          "code": "SYM_NAUSEA",
+          "question": "Seberapa sering Anda merasa mual atau kembung setelah makan?",
+          "weight": 0.4,
+          "scores": { "1": 0.0, "2": 0.4, "3": 0.8, "4": 1.0 }
+        }
+      ]
+    }
+  ]
+}

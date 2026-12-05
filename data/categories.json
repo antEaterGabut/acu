@@ -1,0 +1,34 @@
+{
+"categories": [
+    {
+    "id": "SKIN",
+    "name": "Gangguan Kulit & Alergi",
+    "general_question": "Seberapa sering Anda mengalami gatal, ruam, bercak, atau luka pada kulit?",
+    "diseases": ["Fungal infection", "Allergy", "Drug Reaction", "Chicken pox", "Acne", "Psoriasis", "Impetigo"]
+    },
+    {
+    "id": "RESP",
+    "name": "Saluran Pernapasan & THT",
+    "general_question": "Seberapa parah keluhan pada pernapasan, batuk, pilek, atau tenggorokan Anda?",
+    "diseases": ["Bronchial Asthma", "Common Cold", "Pneumonia", "Tuberculosis"]
+    },
+    {
+    "id": "DIGEST",
+    "name": "Pencernaan & Organ Hati",
+    "general_question": "Seberapa intens gangguan pada perut, mual, muntah, pencernaan, atau kulit menguning?",
+    "diseases": ["GERD", "Chronic cholestasis", "Peptic ulcer diseae", "Gastroenteritis", "Jaundice", "Hepatitis A", "Hepatitis B", "Hepatitis C", "Hepatitis D", "Hepatitis E", "Alcoholic hepatitis", "Dimorphic hemmorhoids(piles)"]
+    },
+    {
+    "id": "INFECT",  
+    "name": "Demam & Infeksi Sistemik",
+    "general_question": "Seberapa berat gejala demam tinggi, menggigil, nyeri badan, atau lemas menyeluruh?",
+    "diseases": ["Malaria", "Dengue", "Typhoid", "AIDS"]
+    },
+    {
+    "id": "NEURO_META",
+    "name": "Saraf, Sendi, Jantung & Metabolisme",
+    "general_question": "Seberapa sering Anda merasakan pusing berat, nyeri sendi/otot, jantung berdebar, atau gangguan keseimbangan?",
+    "diseases": ["Diabetes", "Hypertension", "Migraine", "Cervical spondylosis", "Paralysis (brain hemorrhage)", "Heart attack", "Varicose veins", "Hypothyroidism", "Hyperthyroidism", "Hypoglycemia", "Osteoarthristis", "Arthritis", "(vertigo) Paroymsal  Positional Vertigo", "Urinary tract infection"]
+    }
+]
+}
