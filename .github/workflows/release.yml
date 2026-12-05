@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-binaries:
     strategy:
       fail-fast: false
       matrix:
@@ -36,13 +36,66 @@ jobs:
         run: python src/database.py
 
       - name: Compile Standalone Binary
-        run: |
-          pyinstaller --onefile --name ${{ matrix.bin_name }} \
-            --add-data "sism.db${{ matrix.sep }}." \
-            --add-data "data${{ matrix.sep }}data" \
-            src/main.py
+        run: pyinstaller --onefile --name ${{ matrix.bin_name }} --add-data "sism.db${{ matrix.sep }}." --add-data "data${{ matrix.sep }}data" src/main.py
 
-      - name: Upload to GitHub Release
+      - name: Upload Binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/${{ matrix.bin_name }}*
+
+  build-fedora-rpm:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install RPM Build Tools & Python
+        run: dnf install -y python3 rpm-build
+
+      - name: Build SQLite Database
+        run: python3 src/database.py
+
+      - name: Package RPM for Fedora
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          mkdir -p acu-${VERSION}
+          cp -r src data sism.db acu-${VERSION}/
+          tar -czf ~/rpmbuild/SOURCES/acu-${VERSION}.tar.gz acu-${VERSION}
+
+          cat << SPEC > ~/rpmbuild/SPECS/acu.spec
+          Name:           acu
+          Version:        ${VERSION}
+          Release:        1%{?dist}
+          Summary:        Sistem Inferensi Skrining Medis (CLI)
+          License:        MIT
+          Source0:        %{name}-%{version}.tar.gz
+          Requires:       python3
+
+          %description
+          CLI interaktif berbasis Python dan SQLite untuk skrining gejala awal.
+
+          %prep
+          %setup -q
+
+          %install
+          mkdir -p %{buildroot}%{_datadir}/%{name}
+          mkdir -p %{buildroot}%{_bindir}
+          cp -r src data sism.db %{buildroot}%{_datadir}/%{name}/
+          printf '#!/usr/bin/env bash\nexec python3 %{_datadir}/%{name}/src/main.py "$@"\n' > %{buildroot}%{_bindir}/%{name}
+          chmod +x %{buildroot}%{_bindir}/%{name}
+
+          %files
+          %{_bindir}/%{name}
+          %{_datadir}/%{name}
+          SPEC
+
+          rpmbuild -bb ~/rpmbuild/SPECS/acu.spec
+          mkdir -p dist
+          cp ~/rpmbuild/RPMS/noarch/*.rpm dist/
+
+      - name: Upload Fedora RPM to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.rpm
