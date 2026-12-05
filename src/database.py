@@ -107,7 +107,7 @@ def build_database(db_path: Path, precaution_csv: Path, symptoms_csv: Path, cate
 
 
 if __name__ == "__main__":
-    base_dir = Path(__file__).resolve().parent.parent
+    base_dir = Path(__file__).resolve().parent / "assets"
     db_file = base_dir / "sism.db"
     prec_file = base_dir / "data" / "archive" / "DiseasePrecaution.csv"
     symp_file = base_dir / "data" / "archive" / "DiseaseAndSymptoms.csv"

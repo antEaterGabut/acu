@@ -40,7 +40,7 @@ jobs:
         run: python src/database.py
 
       - name: Compile Standalone Binary
-        run: pyinstaller --onefile --name "${{ matrix.bin_name }}" --add-data "sism.db${{ matrix.sep }}." --add-data "data${{ matrix.sep }}data" src/main.py
+        run: pyinstaller --onefile --name "${{ matrix.bin_name }}" --add-data "src/assets/sism.db${{ matrix.sep }}." --add-data "src/assets/data${{ matrix.sep }}data" src/main.py
 
       - name: Upload Binaries to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -65,9 +65,9 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
           mkdir -p "acu-${VERSION}"
-          cp -r src data sism.db "acu-${VERSION}/"
+          cp -r src "acu-${VERSION}/"
           tar -czf ~/rpmbuild/SOURCES/acu-${VERSION}.tar.gz "acu-${VERSION}"
-          printf '%s\n' "Name: acu" "Version: ${VERSION}" "Release: 1%{?dist}" "Summary: Sistem Inferensi Skrining Medis (CLI)" "License: MIT" "Source0: %{name}-%{version}.tar.gz" "Requires: python3" "BuildArch: noarch" "" "%description" "CLI interaktif berbasis Python dan SQLite untuk skrining gejala awal." "" "%prep" "%setup -q" "" "%install" "mkdir -p %{buildroot}%{_datadir}/%{name}" "mkdir -p %{buildroot}%{_bindir}" "cp -r src data sism.db %{buildroot}%{_datadir}/%{name}/" "printf '#!/usr/bin/env bash\nexec python3 %{_datadir}/%{name}/src/main.py \"\$@\"\n' > %{buildroot}%{_bindir}/%{name}" "chmod +x %{buildroot}%{_bindir}/%{name}" "" "%files" "%{_bindir}/%{name}" "%{_datadir}/%{name}" > ~/rpmbuild/SPECS/acu.spec
+          printf '%s\n' "Name: acu" "Version: ${VERSION}" "Release: 1%{?dist}" "Summary: Sistem Inferensi Skrining Medis (CLI)" "License: MIT" "Source0: %{name}-%{version}.tar.gz" "Requires: python3" "BuildArch: noarch" "" "%description" "CLI interaktif berbasis Python dan SQLite untuk skrining gejala awal." "" "%prep" "%setup -q" "" "%install" "mkdir -p %{buildroot}%{_datadir}/%{name}" "mkdir -p %{buildroot}%{_bindir}" "cp -r src %{buildroot}%{_datadir}/%{name}/" "printf '#!/usr/bin/env bash\nexec python3 %{_datadir}/%{name}/src/main.py \"\$@\"\n' > %{buildroot}%{_bindir}/%{name}" "chmod +x %{buildroot}%{_bindir}/%{name}" "" "%files" "%{_bindir}/%{name}" "%{_datadir}/%{name}" > ~/rpmbuild/SPECS/acu.spec
           rpmbuild -bb ~/rpmbuild/SPECS/acu.spec
           mkdir -p dist
           cp ~/rpmbuild/RPMS/noarch/*.rpm dist/

@@ -34,17 +34,22 @@ except ImportError:
 
 
 def get_resource_path(relative_path: str) -> Path:
-    """Mengambil path aset baik saat mode development maupun terkompilasi (PyInstaller)."""
+    """Mengambil path dataset read-only (CSV/JSON) di dev, pip, maupun PyInstaller."""
     meipass = getattr(sys, "_MEIPASS", None)
-    if meipass:
+    if meipass is not None:
         return Path(meipass) / relative_path
-    return BASE_DIR / relative_path
+    return Path(__file__).resolve().parent / "assets" / relative_path
 
+def get_db_path() -> Path:
+    """Menyimpan database SQLite di folder home user agar selalu writable."""
+    app_dir = Path.home() / ".acu"
+    app_dir.mkdir(parents=True, exist_ok=True)
+    return app_dir / "sism.db"
 
 def main() -> None:
     enable_windows_ansi()
 
-    db_path = get_resource_path("sism.db")
+    db_path = get_db_path()
     prec_csv = get_resource_path("data/archive/DiseasePrecaution.csv")
     symp_csv = get_resource_path("data/archive/DiseaseAndSymptoms.csv")
     cat_json = get_resource_path("data/categories.json")
